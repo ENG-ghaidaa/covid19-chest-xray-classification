@@ -2,7 +2,7 @@
 
 A deep learning project for analyzing chest X-ray images through two complementary computer vision tasks: image classification and infection-region segmentation.
 
-The classification model predicts whether an X-ray image belongs to one of three categories: **COVID-19**, **Normal**, or **Pneumonia**. The segmentation model generates a pixel-level mask to estimate the COVID-19 infection regions annotated in the image.
+The classification model predicts whether an X-ray image belongs to one of three categories: **COVID-19**, **Normal**, or **Pneumonia**. The segmentation model generates a pixel-level mask to estimate infection regions. These are separate workflows trained and evaluated on different datasets.
 
 ## Project Overview
 
@@ -11,7 +11,7 @@ This project was developed to explore how deep learning can be applied to medica
 - **Image classification:** predicts a single category for the entire chest X-ray image.
 - **Image segmentation:** predicts a mask showing the image regions associated with infection annotations.
 
-The two branches use different datasets and are trained and evaluated separately. The classification model identifies the overall image category, while the segmentation model provides a spatial prediction of the annotated regions.
+The two branches use different datasets and are trained and evaluated separately. The classification model identifies the overall image category, while the segmentation model provides a spatial prediction of annotated regions.
 
 ## Models
 
@@ -23,13 +23,9 @@ The classification branch uses an **Ultralytics YOLO26n classification model** t
 - Normal
 - Pneumonia
 
-The model achieved **94.85% accuracy** in the project evaluation.
-
 ### Segmentation
 
-The segmentation branch uses a **U-Net model** to generate a binary mask of COVID-19 infection regions. It was trained and evaluated using paired chest X-ray images and their corresponding masks from the **QaTa-COV19-v2** dataset.
-
-The model achieved a **Dice score of 72.25%** on the test set.
+The segmentation branch uses a **U-Net model** to generate a binary mask of COVID-19 infection regions. It was trained and evaluated using paired chest X-ray images and their corresponding masks from the segmentation dataset.
 
 ## Methodology
 
@@ -54,18 +50,33 @@ The classification dataset is organized into three image classes: COVID-19, Norm
 
 ### Segmentation Dataset
 
-The segmentation branch uses paired chest X-ray images and infection masks from QaTa-COV19-v2. The project notebook verifies image-mask pairs before training and separates the available training pairs into training and validation sets.
+The segmentation branch uses paired chest X-ray images and infection masks from QaTa-COV19-v2. The project notebook verifies image-mask pairs before training and separates the available data for model development and evaluation.
 
-## Evaluation
+## Project Files
+
+- **Segmentation files:** [Open the segmentation files on Google Drive](https://drive.google.com/file/d/1NLEyWN93dOJEfyws64vxCwSB_-TzYKJV/view?usp=drive_link)
+- **Classification dataset:** [Open the classification dataset on Google Drive](https://drive.google.com/drive/folders/1i_QiwrQ31JS4UquKJLaw1fC3zCtNvtYl?usp=drive_link)
+
+## Results
+
+The classification and segmentation metrics describe different tasks and should be interpreted separately:
 
 | Task | Model | Metric | Result |
 |---|---|---|---:|
-| Image classification | YOLO26n classification | Accuracy | **94.85%** |
+| Chest X-ray image classification | YOLO26n classification | Accuracy | **94.85%** |
 | Infection-region segmentation | U-Net | Dice score | **72.25%** |
 
-Accuracy and Dice score measure different aspects of the project. Accuracy measures the proportion of correctly classified X-ray images, while the Dice score measures the overlap between the predicted segmentation mask and the reference mask.
+**Classification accuracy** is the proportion of test X-ray images assigned the correct class. **Segmentation Dice score** measures the overlap between predicted masks and ground-truth masks.
 
-Visual inspection of segmentation predictions showed variation between cases. Some predicted masks closely followed the reference annotations, while other cases included missed regions or predicted regions beyond the reference mask.
+### Segmentation Results Figure
+
+> **Image placeholder:** The attached segmentation-results image could not be accessed as a file in this editing session. Add the provided, unmodified figure at `images/segmentation-results.png` to display it here.
+
+![Segmentation examples showing each test X-ray, its ground-truth mask, predicted mask, and prediction overlay.](images/segmentation-results.png)
+
+*Segmentation examples: test X-rays, ground-truth masks, U-Net predicted masks, and prediction overlays. The figure is intended to be added without modification.*
+
+Visual inspection of segmentation predictions showed variation between cases. Some predicted masks closely followed the reference annotations, while other cases included missed regions or predicted regions that differed from the annotations.
 
 ## Repository Contents
 
@@ -82,7 +93,7 @@ Run the notebook cells in order to prepare the datasets, train the models, evalu
 
 ## Limitations
 
-This project is an academic prototype developed for educational and research purposes. The classification and segmentation models use separate datasets and should be interpreted as separate experiments. The predicted labels and masks represent model outputs and are not clinical diagnoses.
+This project is an academic prototype developed for educational and research purposes. The classification and segmentation models use separate datasets and should be interpreted as separate experimental results. Performance on these datasets does not establish generalization to other data or settings.
 
 ## Acknowledgements
 
