@@ -70,7 +70,7 @@ The classification and segmentation metrics describe different tasks and should 
 
 ### Segmentation Results Figure
 
-> **Image placeholder:** The attached segmentation-results image could not be accessed as a file in this editing session. Add the provided, unmodified figure at `images/segmentation-results.png` to display it here.
+> **Image placeholder:** The attached figure is visible in the conversation, but I cannot retrieve it as a file to add to the repository. Save the original, unmodified image as `images/segmentation-results.png` to display it below.
 
 ![Segmentation examples showing each test X-ray, its ground-truth mask, predicted mask, and prediction overlay.](images/segmentation-results.png)
 
